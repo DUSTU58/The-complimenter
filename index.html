@@ -24,7 +24,7 @@
     <header class="topbar">
       <a class="brand" href="#" aria-label="A Little New Year Magic home">
         <span class="brand-icon" aria-hidden="true">✳</span>
-        <span>little joys club</span>
+        <span>just for you ♥</span>
       </a>
       <button class="music-button" id="musicButton" type="button" aria-pressed="false">
         <span class="music-icon" aria-hidden="true">♫</span>
@@ -33,9 +33,9 @@
     </header>
 
     <section class="intro" aria-labelledby="pageTitle">
-      <p class="eyebrow"><span class="eyebrow-line"></span> A tiny celebration, just for you <span class="eyebrow-line"></span></p>
-      <h1 id="pageTitle">Hi,<br><span>wishes from Dolipy!</span><span class="title-sparkle" aria-hidden="true">✦</span></h1>
-      <p class="intro-copy">A fresh page, a little sparkle, and a reminder of how wonderful you are.</p>
+      <p class="eyebrow"><span class="eyebrow-line"></span> A little New Year surprise, just for you <span class="eyebrow-line"></span></p>
+      <h1 id="pageTitle">Hey,<br><span>from Sabuj — just for you!</span><span class="title-sparkle" aria-hidden="true">✦</span></h1>
+      <p class="intro-copy">A little card, a sweet song, and a reminder of how special you are to me.</p>
 
       <form class="name-form" id="nameForm">
         <label for="nameInput">First, what should we call you?</label>
@@ -71,10 +71,6 @@
           <p class="compliment-label">A little something my heart wants you to hear</p>
           <p class="compliment" id="complimentText">You are my favorite part of every single year. Thank you for making 2026 so full of love, laughter, and warmth. Stepping into 2027 with you feels like the sweetest blessing—always yours! ❤️</p>
           <p class="wish">May 2027 bring you endless happiness (and even more time with me). ✨</p>
-          <div class="card-actions">
-            <button class="another-button" id="anotherButton" type="button">Another sweet note <span aria-hidden="true">♡</span></button>
-            <span class="compliment-count" id="complimentCount"></span>
-          </div>
           <p class="storage-message" id="storageMessage" role="status"></p>
           <p class="signoff">Made with a little extra love <span aria-hidden="true">♥</span></p>
         </article>
@@ -94,7 +90,7 @@
     <iframe id="ytMusic" width="0" height="0" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
   </div>
 
-  <!-- YouTube Music Button Control & Custom Love Notes -->
+  <!-- YouTube Music Button Control (starts at 1:51) & Single Wish -->
   <script>
     window.addEventListener("DOMContentLoaded", () => {
       // 1. YouTube Music Control
@@ -106,11 +102,12 @@
         const musicLabel = musicButton.querySelector("#musicLabel");
         const ytMusic = document.getElementById("ytMusic");
         const videoId = "d8IT-16kA8M";
+        const startTime = 111; // 1 min 51 sec
         let isPlaying = false;
 
         musicButton.addEventListener("click", () => {
           if (!isPlaying) {
-            ytMusic.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}`;
+            ytMusic.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}&start=${startTime}`;
             if (musicLabel) musicLabel.textContent = "Pause music";
             musicButton.setAttribute("aria-pressed", "true");
             isPlaying = true;
@@ -123,43 +120,21 @@
         });
       }
 
-      // 2. Cute, Sweet & Love-Type New Year Notes
-      const loveNotes = [
-        "You are my favorite part of every single year. Thank you for making 2026 so full of love, laughter, and warmth. Stepping into 2027 with you feels like the sweetest blessing—always yours! ❤️",
-        "Official New Year reminder: you’re stuck with me for another whole year—no returns, no refunds! 😜 Stay happy, stay cute, and keep smiling just for me. 💖",
-        "No matter how many years come and go, my favorite place will always be right next to you. Wishing you a magical 2027, my love! ✨",
-        "Every moment with you feels like a little piece of magic. I can’t wait to make a million more sweet memories with you this year. Love you endlessly! 💕"
-      ];
-
+      // 2. Keep only this single wish
+      const singleWish = "You are my favorite part of every single year. Thank you for making 2026 so full of love, laughter, and warmth. Stepping into 2027 with you feels like the sweetest blessing—always yours! ❤️";
       const complimentText = document.getElementById("complimentText");
-      const complimentCount = document.getElementById("complimentCount");
-      const oldAnotherBtn = document.getElementById("anotherButton");
       const openCardBtn = document.getElementById("openCardButton");
 
-      let noteIndex = 0;
-
-      function showNote(index) {
-        if (complimentText) complimentText.textContent = loveNotes[index];
-        if (complimentCount) complimentCount.textContent = `${index + 1} / ${loveNotes.length}`;
+      function setWish() {
+        if (complimentText) complimentText.textContent = singleWish;
       }
 
       if (openCardBtn) {
         openCardBtn.addEventListener("click", () => {
-          setTimeout(() => showNote(noteIndex), 50);
+          setTimeout(setWish, 50);
         });
       }
-
-      if (oldAnotherBtn) {
-        const anotherButton = oldAnotherBtn.cloneNode(true);
-        oldAnotherBtn.parentNode.replaceChild(anotherButton, oldAnotherBtn);
-
-        anotherButton.addEventListener("click", () => {
-          noteIndex = (noteIndex + 1) % loveNotes.length;
-          showNote(noteIndex);
-        });
-      }
-
-      showNote(0);
+      setWish();
     });
   </script>
 </body>
