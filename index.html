@@ -71,10 +71,6 @@
           <p class="compliment-label">A little something my heart wants you to hear</p>
           <p class="compliment" id="complimentText">You are my favorite part of every single year. Thank you for making 2026 so full of love, laughter, and warmth. Stepping into 2027 with you feels like the sweetest blessing—always yours! ❤️</p>
           <p class="wish">May 2027 bring you endless happiness (and even more time with me). ✨</p>
-          <div class="card-actions">
-            <button class="another-button" id="anotherButton" type="button">Another sweet note <span aria-hidden="true">♡</span></button>
-            <span class="compliment-count" id="complimentCount"></span>
-          </div>
           <p class="storage-message" id="storageMessage" role="status"></p>
           <p class="signoff">Made with a little extra love <span aria-hidden="true">♥</span></p>
         </article>
@@ -89,33 +85,33 @@
     </footer>
   </main>
 
-  <!-- Hidden YouTube Audio Player -->
-  <div style="display: none;">
-    <iframe id="ytMusic" width="0" height="0" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-  </div>
+  <!-- Hidden MP3 Audio Player (No Ads!) -->
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
 
-  <!-- YouTube Music Button Control & Custom Love Notes -->
   <script>
     window.addEventListener("DOMContentLoaded", () => {
-      // 1. YouTube Music Control
+      // 1. MP3 Music Control (starts at 1:51 = 111 seconds)
       const oldBtn = document.getElementById("musicButton");
       if (oldBtn) {
         const musicButton = oldBtn.cloneNode(true);
         oldBtn.parentNode.replaceChild(musicButton, oldBtn);
 
         const musicLabel = musicButton.querySelector("#musicLabel");
-        const ytMusic = document.getElementById("ytMusic");
-        const videoId = "d8IT-16kA8M";
+        const bgMusic = document.getElementById("bgMusic");
+        const startTime = 111; // 1 minute 51 seconds
         let isPlaying = false;
 
         musicButton.addEventListener("click", () => {
           if (!isPlaying) {
-            ytMusic.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}`;
+            if (bgMusic.currentTime < startTime) {
+              bgMusic.currentTime = startTime;
+            }
+            bgMusic.play();
             if (musicLabel) musicLabel.textContent = "Pause music";
             musicButton.setAttribute("aria-pressed", "true");
             isPlaying = true;
           } else {
-            ytMusic.src = "";
+            bgMusic.pause();
             if (musicLabel) musicLabel.textContent = "Play a little music";
             musicButton.setAttribute("aria-pressed", "false");
             isPlaying = false;
@@ -123,43 +119,21 @@
         });
       }
 
-      // 2. Cute, Sweet & Love-Type New Year Notes
-      const loveNotes = [
-        "You are my favorite part of every single year. Thank you for making 2026 so full of love, laughter, and warmth. Stepping into 2027 with you feels like the sweetest blessing—always yours! ❤️",
-        "Official New Year reminder: you’re stuck with me for another whole year—no returns, no refunds! 😜 Stay happy, stay cute, and keep smiling just for me. 💖",
-        "No matter how many years come and go, my favorite place will always be right next to you. Wishing you a magical 2027, my love! ✨",
-        "Every moment with you feels like a little piece of magic. I can’t wait to make a million more sweet memories with you this year. Love you endlessly! 💕"
-      ];
-
+      // 2. Keep only this single wish
+      const singleWish = "You are my favorite part of every single year. Thank you for making 2026 so full of love, laughter, and warmth. Stepping into 2027 with you feels like the sweetest blessing—always yours! ❤️";
       const complimentText = document.getElementById("complimentText");
-      const complimentCount = document.getElementById("complimentCount");
-      const oldAnotherBtn = document.getElementById("anotherButton");
       const openCardBtn = document.getElementById("openCardButton");
 
-      let noteIndex = 0;
-
-      function showNote(index) {
-        if (complimentText) complimentText.textContent = loveNotes[index];
-        if (complimentCount) complimentCount.textContent = `${index + 1} / ${loveNotes.length}`;
+      function setWish() {
+        if (complimentText) complimentText.textContent = singleWish;
       }
 
       if (openCardBtn) {
         openCardBtn.addEventListener("click", () => {
-          setTimeout(() => showNote(noteIndex), 50);
+          setTimeout(setWish, 50);
         });
       }
-
-      if (oldAnotherBtn) {
-        const anotherButton = oldAnotherBtn.cloneNode(true);
-        oldAnotherBtn.parentNode.replaceChild(anotherButton, oldAnotherBtn);
-
-        anotherButton.addEventListener("click", () => {
-          noteIndex = (noteIndex + 1) % loveNotes.length;
-          showNote(noteIndex);
-        });
-      }
-
-      showNote(0);
+      setWish();
     });
   </script>
 </body>
