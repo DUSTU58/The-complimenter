@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170d3d">
+  <meta name="description" content="A little New Year card, made just for you.">
+  <title>A Little New Year Magic</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="star star-one">✦</span>
+    <span class="star star-two">✧</span>
+    <span class="star star-three">✦</span>
+    <span class="star star-four">✧</span>
+    <span class="star star-five">✦</span>
+    <span class="sky-glow"></span>
+  </div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="A Little New Year Magic home">
+        <span class="brand-icon" aria-hidden="true">✳</span>
+        <span>little joys club</span>
+      </a>
+      <button class="music-button" id="musicButton" type="button" aria-pressed="false">
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <span id="musicLabel">Play a little music</span>
+      </button>
+    </header>
+
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="eyebrow"><span class="eyebrow-line"></span> A tiny celebration, just for you <span class="eyebrow-line"></span></p>
+      <h1 id="pageTitle">Hi,<br><span>wishes from Dolipy!</span><span class="title-sparkle" aria-hidden="true">✦</span></h1>
+      <p class="intro-copy">A fresh page, a little sparkle, and a reminder of how wonderful you are.</p>
+
+      <form class="name-form" id="nameForm">
+        <label for="nameInput">First, what should we call you?</label>
+        <div class="input-row">
+          <input id="nameInput" name="name" type="text" maxlength="40" autocomplete="given-name" placeholder="Your lovely name" required>
+          <button class="make-card-button" type="submit">Make my card <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="form-note">Your name stays right here in your browser. Pinky promise.</p>
+      </form>
+    </section>
+
+    <section class="card-area" id="cardArea" hidden aria-live="polite">
+      <div class="card-shell" id="cardShell">
+        <div class="card-cover" id="cardCover">
+          <span class="cover-confetti cover-confetti-one" aria-hidden="true">✦</span>
+          <span class="cover-confetti cover-confetti-two" aria-hidden="true">✧</span>
+          <span class="cover-confetti cover-confetti-three" aria-hidden="true">✳</span>
+          <div class="cover-art" aria-hidden="true"><span>✺</span><span>✦</span><span>✺</span></div>
+          <p class="cover-kicker">A little note for</p>
+          <p class="cover-name" id="coverName"></p>
+          <p class="cover-year">your 2027 starts here</p>
+          <button class="open-card-button" id="openCardButton" type="button">Open your card <span aria-hidden="true">♡</span></button>
+        </div>
+
+        <article class="card-inside" id="cardInside" aria-hidden="true">
+          <button class="close-card-button" id="closeCardButton" type="button" aria-label="Close your card">×</button>
+          <p class="inside-kicker">A brand new year is here</p>
+          <h2>Happy New Year,<br><span id="recipientName"></span><span class="name-comma">!</span></h2>
+          <div class="firework-frame">
+            <div class="firework-fallback" aria-hidden="true">🎆 ✨ 🎇</div>
+            <img class="firework-gif" src="https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif" alt="Colorful fireworks sparkling in the night sky" loading="lazy">
+          </div>
+          <p class="compliment-label">A little something you deserve to hear</p>
+          <p class="compliment" id="complimentText"></p>
+          <p class="wish">May 2027 bring you more reasons to smile.</p>
+          <div class="card-actions">
+            <button class="another-button" id="anotherButton" type="button">Another kind word <span aria-hidden="true">↻</span></button>
+            <span class="compliment-count" id="complimentCount"></span>
+          </div>
+          <p class="storage-message" id="storageMessage" role="status"></p>
+          <p class="signoff">Made with a little extra love <span aria-hidden="true">♥</span></p>
+        </article>
+      </div>
+      <p class="card-hint" id="cardHint">Tap the card to open a little New Year magic.</p>
+    </section>
+
+    <footer class="footer">
+      <span>Keep the good things close.</span>
+      <span aria-hidden="true">✦</span>
+      <span>Make room for wonderful.</span>
+    </footer>
+  </main>
+</body>
+</html>
