@@ -85,34 +85,38 @@
     </footer>
   </main>
 
-  <!-- Hidden YouTube Audio Player -->
-  <div style="display: none;">
-    <iframe id="ytMusic" width="0" height="0" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-  </div>
+  <!-- Ad-Free Local Audio Player (matches your uploaded song.mp3.mpeg file) -->
+  <audio id="bgMusic" src="song.mp3.mpeg" loop preload="auto"></audio>
 
-  <!-- YouTube Music Button Control (starts at 1:51) & Single Wish -->
+  <!-- Audio Control (starts at 1:51) & Single Wish -->
   <script>
     window.addEventListener("DOMContentLoaded", () => {
-      // 1. YouTube Music Control
+      // 1. Ad-Free Music Control
       const oldBtn = document.getElementById("musicButton");
       if (oldBtn) {
         const musicButton = oldBtn.cloneNode(true);
         oldBtn.parentNode.replaceChild(musicButton, oldBtn);
 
         const musicLabel = musicButton.querySelector("#musicLabel");
-        const ytMusic = document.getElementById("ytMusic");
-        const videoId = "d8IT-16kA8M";
-        const startTime = 111; // 1 min 51 sec
+        const bgMusic = document.getElementById("bgMusic");
+        const startTime = 111; // 1 min 51 sec (60 + 51 = 111)
         let isPlaying = false;
 
         musicButton.addEventListener("click", () => {
           if (!isPlaying) {
-            ytMusic.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}&start=${startTime}`;
-            if (musicLabel) musicLabel.textContent = "Pause music";
-            musicButton.setAttribute("aria-pressed", "true");
-            isPlaying = true;
+            bgMusic.play().then(() => {
+              if (bgMusic.currentTime < startTime) {
+                bgMusic.currentTime = startTime;
+              }
+              if (musicLabel) musicLabel.textContent = "Pause music";
+              musicButton.setAttribute("aria-pressed", "true");
+              isPlaying = true;
+            }).catch((err) => {
+              console.log("Audio error:", err);
+              alert("song.mp3.mpeg file-ta load hocche na!");
+            });
           } else {
-            ytMusic.src = "";
+            bgMusic.pause();
             if (musicLabel) musicLabel.textContent = "Play a little music";
             musicButton.setAttribute("aria-pressed", "false");
             isPlaying = false;
